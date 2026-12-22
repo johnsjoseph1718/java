@@ -1,0 +1,61 @@
+<html>  
+<head>  
+    <title>My First HTML Page</title>   
+</head>
+<body>  
+    <h1>Helle this is my test run</h1>  
+    <input type="text" id="txt" placeholder="Enter number...">
+    <br><br>
+    <button onclick = "Number(2)"id="btn">2x</button>
+    <button onclick = "Number(3)"id="btn">3x</button>
+    <button onclick=  "Number(5)"id="btn">5x</button>
+
+
+    <p id="demo" >ans : </p>
+    <br>
+   
+    <textarea type="text" id="txtarea" placeholder="last ans is:" > </textarea>
+    <br><br>
+
+    <button onclick ="ShowHistory()" id="btn">history</button>
+    <textarea type="text" id="txtarea2" placeholder="history"> </textarea>
+    <ol id="historyList">
+    </ol>   
+    </body>
+    <script>
+        let historyList = [];
+        function Number(n){
+            let x = document.getElementById("txt").value;
+            let result = n * x;
+            historyList.push(n + " * " + x + " = " + result);
+           if( x == ""){
+            alert("please enter number");
+           } 
+           else{
+            document.getElementById("demo").innerHTML = "ans : " + result;
+            text(result);
+            document.getElementById("txt").value = "";
+           }
+        }
+        function text(result){
+          let b = document.getElementById("txtarea") ;
+          let c = "last ans is: " + result;
+          b.value = b.value ? c + "\n" + b.value : c;
+        }
+
+       function ShowHistory() {
+        let historyTextArea = document.getElementById("txtarea2");
+    let list = document.getElementById("historyList");
+
+    list.innerHTML = "";
+
+    for (let i = 0; i < historyList.length; i++) {
+        let item = document.createElement("li");
+
+        item.textContent = historyList[i];
+
+        list.appendChild(item);
+    }
+}
+    </script>
+</html>
