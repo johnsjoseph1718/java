@@ -12,15 +12,18 @@
 
 
     <p id="demo" >ans : </p>
-    <br>
-   
+     
     <textarea type="text" id="txtarea" placeholder="last ans is:" > </textarea>
     <br><br>
 
-    <button onclick ="ShowHistory()" id="btn">history</button>
-    <textarea type="text" id="txtarea2" placeholder="history"> </textarea>
+    <button onclick ="ShowHistory()"  ondblclick="Close()" id="btn">history</button>
+    <br><br>
+    <textarea type="text" id="txtarea2" placeholder="history" readonly> </textarea>
     <ol id="historyList">
     </ol>   
+
+
+
     </body>
     <script>
         let historyList = [];
@@ -43,19 +46,14 @@
           b.value = b.value ? c + "\n" + b.value : c;
         }
 
-       function ShowHistory() {
-        let historyTextArea = document.getElementById("txtarea2");
-    let list = document.getElementById("historyList");
-
-    list.innerHTML = "";
-
-    for (let i = 0; i < historyList.length; i++) {
-        let item = document.createElement("li");
-
-        item.textContent = historyList[i];
-
-        list.appendChild(item);
-    }
+    function ShowHistory() {
+    let b = document.getElementById("txtarea2");
+    b.value = historyList.join("\n");
 }
+ function Close() {
+    let b = document.getElementById("txtarea2");
+    b.value = "";
+    }
+
     </script>
 </html>
