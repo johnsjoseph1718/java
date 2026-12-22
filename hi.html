@@ -6,9 +6,13 @@
     <h1>Helle this is my test run</h1>  
     <input type="text" id="txt" placeholder="Enter number...">
     <br><br>
-    <button onclick = "Number(2)"id="btn">2x</button>
-    <button onclick = "Number(3)"id="btn">3x</button>
-    <button onclick=  "Number(5)"id="btn">5x</button>
+    <button onclick = "Number(2, '*', '')"id="btn">2x</button>
+    <button onclick = "Number(3, '*', '')"id="btn">3x</button>
+    <button onclick=  "Number(5, '*', '')"id="btn">5x</button>
+    <br><br>
+    <button onclick=  "Number(2, '', '/')"id="btn2">2/</button>
+    <button onclick=  "Number(3, '', '/')"id="btn2">3/</button>
+    <button onclick=  "Number(5, '', '/')"id="btn2">5/</button>
 
 
     <p id="demo" >ans : </p>
@@ -27,19 +31,40 @@
     </body>
     <script>
         let historyList = [];
-        function Number(n){
+        function Number(n, operator, operator2) {
             let x = document.getElementById("txt").value;
-            let result = n * x;
-            historyList.push(n + " * " + x + " = " + result);
-           if( x == ""){
-            alert("please enter number");
-           } 
-           else{
+            let result ;
+            if (x>100 ) {
+                alert("please enter number less than 100");
+                return;
+            }
+ if (isNaN(x)) {
+                alert("please enter number");
+                return;
+            }
+           if (x.trim() === "") {
+            alert("please enter number");         
+            return;
+            }
+
+            if(operator == "*"){
+                result = x * n;
+            }
+            else if(operator2 == "/"){
+                result =  x / n;
+            }
+           historyList.push(
+        operator == "*" 
+        ? n + " * " + x + " = " + result
+        : x + " / " + n + " = " + result
+    );
+           
+           
             document.getElementById("demo").innerHTML = "ans : " + result;
             text(result);
-            document.getElementById("txt").value = "";
+           // document.getElementById("txt").value = "";
            }
-        }
+        
         function text(result){
           let b = document.getElementById("txtarea") ;
           let c = "last ans is: " + result;
@@ -54,6 +79,8 @@
     let b = document.getElementById("txtarea2");
     b.value = "";
     }
+
+
 
     </script>
 </html>
